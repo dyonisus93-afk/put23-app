@@ -1,4 +1,4 @@
-const CACHE = 'put23-v2';
+const CACHE = 'put23-v3';
 const SHELL = [
   './',
   'index.html',
@@ -35,7 +35,8 @@ self.addEventListener('fetch', (event) => {
   }
   // App shell: network first (updates arrive on the next open), cache when offline.
   event.respondWith(
-    fetch(event.request).then((response) => {
+    // no-cache: revalidate with the server, skip the browser's 10-minute HTTP cache
+    (event.request.method === 'GET' ? fetch(event.request.url, { cache: 'no-cache' }) : fetch(event.request)).then((response) => {
       if (event.request.method === 'GET' && response.ok) {
         const copy = response.clone();
         caches.open(CACHE).then((cache) => cache.put(event.request, copy));
