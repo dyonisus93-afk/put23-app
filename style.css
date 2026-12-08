@@ -346,3 +346,5 @@ body.dragging { overflow: hidden; }
 
 /* saving state */
 #root.saving .btn, #root.saving .ctrl, #root.saving .tab { opacity: 0.55; pointer-events: none; }
+.login .btn { width: 100%; min-height: 48px; }
+.login input { box-sizing: border-box; }

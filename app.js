@@ -723,7 +723,9 @@ function renderApp() {
 
 function renderLogin() {
   root.innerHTML = '';
-  const card = el('div', 'login-card');
+  const wrap = el('div', 'login');
+  const card = el('div', 'card');
+  wrap.appendChild(card);
   const p = el('p');
   p.textContent = 'Нужен токен GitHub (fine-grained) с доступом к репозиторию put23-stories: Contents — Read and write, Actions — Read and write. Создать: github.com → Settings → Developer settings → Fine-grained tokens.';
   const input = el('input'); input.type = 'password'; input.placeholder = 'Токен GitHub';
@@ -750,7 +752,7 @@ function renderLogin() {
   card.appendChild(input);
   card.appendChild(btn);
   card.appendChild(msg);
-  root.appendChild(card);
+  root.appendChild(wrap);
 }
 
 function render() {
