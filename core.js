@@ -243,7 +243,7 @@
     return icons[value] || '?';
   }
 
-  const PLATFORM_NAMES = { ig: "Instagram", vk: "ВК", fb: "Facebook", tg: "Telegram", pin: "Pinterest", tgbot: "TG-бот" };
+  const PLATFORM_NAMES = { ig: "Instagram", vk: "ВК", vku: "ВК личная", fb: "Facebook", tg: "Telegram", pin: "Pinterest", tgbot: "TG-бот" };
 
   function warnings(queue) {
     const out = [];

@@ -16,7 +16,7 @@ const {
 
 const WEEKDAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 
-const PLAT_LABELS = { ig: 'IG', vk: 'ВК', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
+const PLAT_LABELS = { ig: 'IG', vk: 'ВК', vku: 'ВК-я', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
 
 function platLabel(p) {
   return PLAT_LABELS[p] || p;

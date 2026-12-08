@@ -247,7 +247,7 @@ const __put23core = (function () { const module = { exports: {} }; const exports
     return icons[value] || '?';
   }
 
-  const PLATFORM_NAMES = { ig: "Instagram", vk: "ВК", fb: "Facebook", tg: "Telegram", pin: "Pinterest", tgbot: "TG-бот" };
+  const PLATFORM_NAMES = { ig: "Instagram", vk: "ВК", vku: "ВК личная", fb: "Facebook", tg: "Telegram", pin: "Pinterest", tgbot: "TG-бот" };
 
   function warnings(queue) {
     const out = [];
@@ -427,7 +427,7 @@ const {
 
 const WEEKDAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 
-const PLAT_LABELS = { ig: 'IG', vk: 'ВК', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
+const PLAT_LABELS = { ig: 'IG', vk: 'ВК', vku: 'ВК-я', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
 
 function platLabel(p) {
   return PLAT_LABELS[p] || p;

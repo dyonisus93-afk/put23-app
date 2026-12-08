@@ -5,9 +5,9 @@ const GitHubStore = core.GitHubStore;
 
 const WEEKDAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 const TOKEN_KEY = 'put23_token';
-const APP_VERSION = 'v8';
+const APP_VERSION = 'v9';
 
-const PLATFORM_LABELS = { ig: 'IG', vk: 'ВК', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
+const PLATFORM_LABELS = { ig: 'IG', vk: 'ВК', vku: 'ВК-я', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
 function platformLabel(k) { return PLATFORM_LABELS[k] || k; }
 
 let store = null;
