@@ -262,11 +262,12 @@
   }
 
   class GitHubStore {
-    constructor(token, { repo = REPO, branch = BRANCH, fetchImpl = globalThis.fetch } = {}) {
+    constructor(token, { repo = REPO, branch = BRANCH, fetchImpl } = {}) {
       this.token = token;
       this.repo = repo;
       this.branch = branch;
-      this.fetchImpl = fetchImpl;
+      // window.fetch must be called with window as `this`, not the store (Illegal invocation)
+      this.fetchImpl = fetchImpl || ((...args) => globalThis.fetch(...args));
       this._imageCache = new Map();
     }
 
