@@ -5,7 +5,7 @@ const GitHubStore = core.GitHubStore;
 
 const WEEKDAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 const TOKEN_KEY = 'put23_token';
-const APP_VERSION = 'v6';
+const APP_VERSION = 'v7';
 
 const PLATFORM_LABELS = { ig: 'IG', vk: 'ВК', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
 function platformLabel(k) { return PLATFORM_LABELS[k] || k; }
@@ -781,6 +781,16 @@ async function reload() {
     render();
   } catch (e) {
     console.error(e);
+    if (e && e.message === 'Токен GitHub не подходит или истёк') {
+      // stored token is dead: back to the login screen instead of a dead end
+      localStorage.removeItem(TOKEN_KEY);
+      store = null;
+      queue = null;
+      renderLogin();
+      const m = document.querySelector('.login .msg');
+      if (m) m.textContent = e.message + '. Вставь новый токен.';
+      return;
+    }
     toast(e.message || 'Ошибка загрузки');
     if (queue === null) renderLoadError(e.message || 'Ошибка загрузки');
   }
