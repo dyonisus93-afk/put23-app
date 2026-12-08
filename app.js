@@ -5,7 +5,7 @@ const GitHubStore = core.GitHubStore;
 
 const WEEKDAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 const TOKEN_KEY = 'put23_token';
-const APP_VERSION = 'v4';
+const APP_VERSION = 'v5';
 
 const PLATFORM_LABELS = { ig: 'IG', vk: 'ВК', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
 function platformLabel(k) { return PLATFORM_LABELS[k] || k; }
@@ -77,6 +77,7 @@ function fmtUpdated(updated) {
 
 // ---------- save pipeline: store.update on a fresh queue, then re-render ----------
 async function mutate(fn, message) {
+  if (!store) { render(); return; }
   saving = true;
   render();
   try {
@@ -706,7 +707,11 @@ function renderApp() {
   root.appendChild(tabs);
 
   const section = el('div', 'section');
-  if (activeTab === 'feed') {
+  if (!queue) {
+    const loading = el('div', 'load-error');
+    loading.textContent = 'Загружаю очередь…';
+    section.appendChild(loading);
+  } else if (activeTab === 'feed') {
     section.appendChild(renderFeed(now));
   } else {
     section.appendChild(renderPool());
@@ -737,17 +742,18 @@ function renderLogin() {
     if (!token) { msg.textContent = 'Введите токен'; return; }
     msg.textContent = '';
     const s = new GitHubStore(token);
+    let result;
     try {
-      await s.getQueue();
-      store = s;
-      localStorage.setItem(TOKEN_KEY, token);
-      lastLoad = Date.now();
-      renderApp();
-      reload();
+      result = await s.getQueue();
     } catch (e) {
       msg.textContent = e.message || 'Ошибка';
-      store = null;
+      return;
     }
+    store = s;
+    queue = result.queue;
+    localStorage.setItem(TOKEN_KEY, token);
+    lastLoad = Date.now();
+    render();
   });
   card.appendChild(p);
   card.appendChild(input);
@@ -767,6 +773,7 @@ function render() {
 
 // ---------- network ----------
 async function reload() {
+  if (!store) { render(); return; }
   lastLoad = Date.now();
   try {
     const result = await store.getQueue();
@@ -780,6 +787,7 @@ async function reload() {
 }
 
 async function doSync() {
+  if (!store) { render(); return; }
   try {
     await store.dispatch('queue-sync.yml');
     toast('Синк запущен, обновлю через 3 минуты');
