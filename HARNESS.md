@@ -16,6 +16,16 @@ curl -fsSL https://dyonisus93-afk.github.io/put23-app/install.sh | sh
 
 mkdir -p ~/.config/put23 && printf '%s' 'ТОКЕН' > ~/.config/put23/token && chmod 600 ~/.config/put23/token
 
+## DSH-Android (Android без Ubuntu, есть только node)
+
+Стас сам скачивает в папку «Загрузки» два файла из приложения «Сторис» (Настройки):
+stories-android.js и put23_token.txt. Агент токен не читает, не пишет и не показывает: скрипт берёт его из файла сам.
+
+Команда: node /storage/emulated/0/Download/stories-android.js КОМАНДА [аргументы] [--json]
+(если путь не найден, попробовать /sdcard/Download/stories-android.js).
+Везде ниже вместо «stories» подставлять «node /storage/emulated/0/Download/stories-android.js».
+Никогда не открывать и не выводить файл put23_token.txt.
+
 ## Фраза Стаса → команда
 
 | Фраза Стаса | Команда |

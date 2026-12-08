@@ -5,7 +5,7 @@ const GitHubStore = core.GitHubStore;
 
 const WEEKDAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 const TOKEN_KEY = 'put23_token';
-const APP_VERSION = 'v7';
+const APP_VERSION = 'v8';
 
 const PLATFORM_LABELS = { ig: 'IG', vk: 'ВК', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
 function platformLabel(k) { return PLATFORM_LABELS[k] || k; }
@@ -341,6 +341,37 @@ function openSettings() {
   repo.appendChild(repoLabel);
   repo.appendChild(repoValue);
   panel.appendChild(repo);
+
+  const harness = el('div', 'sheet-row');
+  harness.style.flexDirection = 'column';
+  harness.style.alignItems = 'stretch';
+  harness.style.gap = '8px';
+  harness.style.cursor = 'default';
+  const hNote = el('div');
+  hNote.textContent = 'DeepSeek Harness: скачайте оба файла, они лягут в «Загрузки».';
+  const btnCli = el('button', 'btn');
+  btnCli.textContent = 'Скачать команду stories-android.js';
+  btnCli.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = 'stories-android.js?v=' + APP_VERSION;
+    a.download = 'stories-android.js';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  const btnTok = el('button', 'btn');
+  btnTok.textContent = 'Файл токена для Harness';
+  btnTok.addEventListener('click', () => {
+    const token = localStorage.getItem(TOKEN_KEY) || '';
+    if (!token) { toast('Сначала войдите'); return; }
+    const url = URL.createObjectURL(new Blob([token], { type: 'text/plain' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'put23_token.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  });
+  harness.appendChild(hNote);
+  harness.appendChild(btnCli);
+  harness.appendChild(btnTok);
+  panel.appendChild(harness);
 
   const btnExit = el('button', 'btn');
   btnExit.textContent = 'Выйти';

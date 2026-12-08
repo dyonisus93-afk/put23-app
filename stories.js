@@ -45,15 +45,30 @@ function parseSlotArg(dateArg, timeArg, now) {
   return `${date}T${normTime(timeArg)}`;
 }
 
+const TOKEN_FILE_NAME = 'put23_token.txt';
+
+function tokenCandidates() {
+  const list = [];
+  if (process.env.PUT23_TOKEN_FILE) list.push(process.env.PUT23_TOKEN_FILE);
+  list.push(path.join(os.homedir(), '.config', 'put23', 'token'));
+  list.push(path.join(__dirname, TOKEN_FILE_NAME));
+  list.push(path.join('/storage/emulated/0/Download', TOKEN_FILE_NAME));
+  list.push(path.join('/sdcard/Download', TOKEN_FILE_NAME));
+  return list;
+}
+
 function loadToken() {
   const env = process.env.GITHUB_TOKEN;
-  if (env) return env;
-  try {
-    const file = path.join(os.homedir(), '.config', 'put23', 'token');
-    return fs.readFileSync(file, 'utf8').trim() || null;
-  } catch {
-    return null;
+  if (env) return env.trim();
+  for (const file of tokenCandidates()) {
+    try {
+      const t = fs.readFileSync(file, 'utf8').trim();
+      if (t) return t;
+    } catch {
+      // try next
+    }
   }
+  return null;
 }
 
 class MissingTokenError extends Error {}
@@ -61,8 +76,9 @@ class MissingTokenError extends Error {}
 function tokenHelp() {
   console.error('Токен GitHub не найден.');
   console.error('');
-  console.error('Задайте переменную окружения GITHUB_TOKEN или положите токен в файл:');
-  console.error('  ~/.config/put23/token');
+  console.error('Положите файл put23_token.txt рядом со скриптом или в папку Download');
+  console.error('(в приложении «Сторис»: Настройки → «Файл токена для Harness»),');
+  console.error('или задайте GITHUB_TOKEN, или файл ~/.config/put23/token.');
   console.error('');
   console.error('Создать токен: https://github.com/settings/tokens');
   printHelp();
@@ -126,7 +142,7 @@ function printHelp() {
   console.log('  help                             — эта справка');
   console.log('');
   console.log('Дата: today, tomorrow, послезавтра, YYYY-MM-DD, DD.MM, DD.MM.YYYY');
-  console.log('Токен: GITHUB_TOKEN или ~/.config/put23/token');
+  console.log('Токен: put23_token.txt рядом со скриптом или в Download, GITHUB_TOKEN, ~/.config/put23/token');
 }
 
 async function cmdShow(rest, json, now) {
