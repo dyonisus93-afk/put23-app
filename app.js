@@ -5,7 +5,7 @@ const GitHubStore = core.GitHubStore;
 
 const WEEKDAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 const TOKEN_KEY = 'put23_token';
-const APP_VERSION = 'v5';
+const APP_VERSION = 'v6';
 
 const PLATFORM_LABELS = { ig: 'IG', vk: 'ВК', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
 function platformLabel(k) { return PLATFORM_LABELS[k] || k; }
@@ -719,7 +719,7 @@ function renderApp() {
   root.appendChild(section);
 
   const foot = el('div', 'footer');
-  foot.textContent = 'Обновлено: ' + fmtUpdated(queue && queue.updated ? queue.updated : null);
+  foot.textContent = 'Обновлено: ' + fmtUpdated(queue && queue.updated ? queue.updated : null) + ' · ' + APP_VERSION;
   root.appendChild(foot);
 
   if (saving) root.classList.add('saving'); else root.classList.remove('saving');
@@ -806,6 +806,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 window.addEventListener('popstate', () => {
+  // the back button already removed our history entry: don't go back a second time
+  galleryPushed = false;
   if (galleryOpen) closeGallery();
 });
 

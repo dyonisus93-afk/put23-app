@@ -1,4 +1,4 @@
-const CACHE = 'put23-v5';
+const CACHE = 'put23-v6';
 const SHELL = [
   './',
   'index.html',
