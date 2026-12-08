@@ -5,6 +5,7 @@ const GitHubStore = core.GitHubStore;
 
 const WEEKDAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 const TOKEN_KEY = 'put23_token';
+const APP_VERSION = 'v4';
 
 const PLATFORM_LABELS = { ig: 'IG', vk: 'ВК', fb: 'FB', tg: 'TG', pin: 'PIN', tgbot: 'БОТ' };
 function platformLabel(k) { return PLATFORM_LABELS[k] || k; }
@@ -646,7 +647,7 @@ function renderLoadError(message) {
   root.appendChild(section);
 
   const foot = el('div', 'footer');
-  foot.textContent = 'Обновлено: ' + fmtUpdated(queue && queue.updated ? queue.updated : null);
+  foot.textContent = 'Обновлено: ' + fmtUpdated(queue && queue.updated ? queue.updated : null) + ' · ' + APP_VERSION;
   root.appendChild(foot);
 }
 
@@ -752,6 +753,8 @@ function renderLogin() {
   card.appendChild(input);
   card.appendChild(btn);
   card.appendChild(msg);
+  const ver = el('div', 'ver'); ver.textContent = 'версия ' + APP_VERSION; ver.style.cssText = 'margin-top:12px;font-size:12px;opacity:.6';
+  card.appendChild(ver);
   root.appendChild(wrap);
 }
 

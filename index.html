@@ -7,18 +7,23 @@
 <title>Сторис</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div id="root"></div>
-<script src="core.js"></script>
-<script src="app.js"></script>
+<script src="core.js?v=4"></script>
+<script src="app.js?v=4"></script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').then(
-    (registration) => console.log('service worker registered', registration.scope),
-    (error) => console.error('service worker error', error)
-  );
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+    .then((reg) => reg.update())
+    .catch((error) => console.error('service worker error', error));
 }
 </script>
 </body>
